@@ -94,6 +94,8 @@ input[type=text]:focus{border-color:var(--cyan)}
 .slot-pill{display:flex;align-items:center;gap:5px;font-size:11px;background:rgba(20,40,58,.9);border:1px solid var(--line2);border-radius:99px;padding:3px 9px 3px 4px}
 .slot-pill img{width:24px;height:28px;object-fit:cover;object-position:top;border-radius:50%}
 .slot-pill b{cursor:pointer;color:var(--red);font-size:13px;margin-left:2px}
+.mobile-setup-tip,.cell-remove,.cell-swap{display:none}
+.board .cell.swapping{border-color:var(--gold)!important;box-shadow:0 0 0 2px var(--gold),0 0 16px rgba(244,201,107,.35)}
 .actions{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
 /* ---------- BATTLE ---------- */
 #battle{display:none;margin-top:14px;grid-template-columns:minmax(0,1fr) 250px;gap:14px}
@@ -173,7 +175,7 @@ input[type=text]:focus{border-color:var(--cyan)}
 .res-team td.name small{color:var(--dim);font-weight:400;font-size:9px}
 .res-team td.best{color:var(--gold);font-weight:700}
 .res-team td.dead{opacity:.55}
-.res-btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.res-btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:sticky;bottom:0;z-index:3;margin:0 -26px -22px;padding:14px 26px 22px;background:linear-gradient(180deg,rgba(16,28,44,0),rgba(16,28,44,.98) 26%);border-radius:0 0 14px 14px}
 @media(max-width:960px){#setup,#battle{grid-template-columns:1fr}.battle-side{max-height:none}}
 
 /* ---------- 账号收集系统 ---------- */
@@ -222,6 +224,10 @@ input[type=text]:focus{border-color:var(--cyan)}
 .rarity.r2{background:rgba(111,182,255,.2);color:#8fc8ff;border:1px solid #6fb6ff}
 .rarity.r3{background:rgba(244,201,107,.22);color:#ffe08a;border:1px solid #f4c96b;box-shadow:0 0 10px rgba(244,201,107,.3)}
 .lv-chip{position:absolute;top:25px;left:4px;z-index:6;font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;background:rgba(6,20,32,.86);border:1px solid rgba(99,230,214,.55);color:#9ff3e8;letter-spacing:.3px;pointer-events:none}
+.power-chip{position:absolute;top:45px;right:5px;z-index:7;font-size:9px;font-weight:800;padding:1px 4px;border-radius:4px;background:rgba(6,14,24,.86);border:1px solid rgba(244,201,107,.5);color:#ffe08a;letter-spacing:.2px;pointer-events:none}
+.acct-pill.pwr-pill{border-color:rgba(244,201,107,.55);color:#ffe08a}
+.acct-pill.pwr-pill b{color:#ffe08a}
+#resPower{font-size:11px;color:#ffe08a;margin:0 0 8px;letter-spacing:.5px}
 .grow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px}
 .grow-card{display:flex;gap:8px;padding:8px;border:1px solid var(--line);border-radius:10px;background:rgba(10,22,36,.85);align-items:center}
 .grow-card img{width:48px;height:58px;object-fit:cover;object-position:top;border-radius:6px;border:1px solid var(--line2);flex:none}
@@ -346,13 +352,16 @@ input[type=text]:focus{border-color:var(--cyan)}
   .tip{font-size:10px;line-height:1.5}
   .setup-left>.tip,.setup-right>.tip{display:none}
   .board{gap:6px;padding:7px}
-  .board .cell .idx{font-size:8px;top:2px;left:4px}
+  .board .cell .idx{display:none}
   .board .cell .empty-hint{font-size:10px}
   .unit-name{font-size:9px;bottom:1px;letter-spacing:0}
   .badge{font-size:8px;top:3px;right:3px;padding:1px 4px}
-  .lv-chip{font-size:8px;top:22px;left:3px;padding:0 3px}
+  .lv-chip{font-size:8px;top:28px;left:3px;padding:0 3px}
   .rover-select{font-size:8px;top:3px;right:3px;padding:1px 10px 1px 4px;background-position:calc(100% - 6px) 5px,calc(100% - 3px) 5px}
-  .skin-btn{font-size:8px;top:22px;right:3px;padding:1px 4px}
+  .skin-btn{font-size:8px;top:28px;right:3px;padding:1px 4px}
+  .mobile-setup-tip{display:block;font-size:10px;color:#9ff3e8;background:rgba(99,230,214,.08);border:1px solid rgba(99,230,214,.28);border-radius:6px;padding:4px 7px;margin-top:7px;letter-spacing:.2px}
+  .cell-remove{display:flex;align-items:center;justify-content:center;position:absolute;top:3px;left:3px;z-index:11;width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,110,110,.85);background:rgba(52,10,16,.92);color:#ff9a9a;font-size:16px;line-height:1;cursor:pointer;padding:0}
+  .cell-swap{display:flex;align-items:center;justify-content:center;position:absolute;bottom:18px;right:3px;z-index:11;width:22px;height:22px;border-radius:6px;border:1px solid rgba(99,230,214,.65);background:rgba(6,30,40,.92);color:#9ff3e8;font-size:11px;line-height:1;cursor:pointer;padding:0}
   .tag-row,.hero-card .role,.board .cell .role{display:none}
   .mark-chip{display:none}
   .bar.hp{top:20px;height:4px}
@@ -363,7 +372,10 @@ input[type=text]:focus{border-color:var(--cyan)}
   .pool-tools .tip{font-size:10px}
   .pool{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:340px;padding:3px}
   .hero-card{border-radius:7px}
-  .selected-bar{padding-top:8px;margin-top:8px}
+  .selected-bar{padding-top:8px;margin-top:8px;gap:5px}
+  .slot-pill{padding:3px 10px 3px 3px;font-size:11px}
+  .slot-pill img{width:26px;height:30px}
+  .slot-pill b{font-size:16px;padding:0 3px;min-width:20px;text-align:center}
   .actions{gap:6px;justify-content:center;margin-top:10px}
   .actions button{font-size:12px;padding:6px 10px}
   /* 战斗：缩窄中列，放大双方棋盘 */
@@ -428,13 +440,16 @@ input[type=text]:focus{border-color:var(--cyan)}
   .res-team{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .res-team table{min-width:440px}
   .res-team th,.res-team td{padding:4px 4px;font-size:10px}
-  .res-btn-row{gap:6px}
-  .res-btn-row button{padding:8px 12px!important;font-size:12px}
+  .res-btn-row{gap:6px;margin:0 -10px -12px;padding:10px 10px 12px}
+  .res-btn-row button{padding:9px 14px!important;font-size:12px}
   /* 触屏：长按卡片看技能详情，底部浮层带关闭按钮 */
   .hero-card,.board .cell,.battle-board .cell{-webkit-touch-callout:none;user-select:none}
   #tipBox{display:none;left:10px!important;right:10px!important;bottom:10px!important;top:auto!important;width:auto!important;max-width:none!important;max-height:55vh;overflow-y:auto;pointer-events:auto;z-index:145;font-size:11px}
   #tipBox.mobile-show{display:block!important}
   #tipBox .t-close{display:block}
+  #tipBox{background:rgba(8,18,30,.96)}
+  #tipBox .t-content{width:100%;padding:12px 13px}
+  #tipBox .t-portrait{width:100%;height:100%;opacity:.14;object-position:top center;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
   #banner .big{font-size:24px;letter-spacing:3px}
   #banner .sub{font-size:10px;letter-spacing:2px}
   .ult-card{width:120px;height:170px;right:12px;bottom:12px}
@@ -468,6 +483,117 @@ input[type=text]:focus{border-color:var(--cyan)}
   .lv-chip,.badge{font-size:9px}
   .battle-board .cell .ult{font-size:9px;padding:1px 5px;bottom:2px;right:3px}
 }
+/* ---------- 横版角色详情大卡（左属性面板 + 右大立绘） ---------- */
+#tipBox{width:min(500px,94vw);min-height:250px;padding:0;overflow:hidden;background:linear-gradient(90deg,rgba(8,18,30,.98) 0%,rgba(8,18,30,.95) 54%,rgba(8,18,30,.28) 100%)}
+#tipBox .t-portrait{position:absolute;right:0;top:0;height:100%;width:52%;object-fit:cover;object-position:top center;opacity:.94;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%);pointer-events:none}
+#tipBox .t-content{position:relative;z-index:2;width:64%;padding:12px 14px 14px}
+#tipBox .t-stat{line-height:1.85}
+#tipBox .t-close{display:block;position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;font-size:16px;line-height:1;border-radius:6px;z-index:5}
+/* ---------- 手机横屏：横版对决 + 布阵/图鉴同屏 ---------- */
+@media(max-height:520px) and (orientation:landscape){
+  .wrap{padding:3px 8px 8px}
+  header{padding:2px 0 3px;gap:6px;flex-wrap:nowrap;align-items:center}
+  .brand{width:auto;gap:6px}
+  .brand h1{font-size:14px;letter-spacing:1px;white-space:nowrap}
+  .brand span{display:none}
+  .ctrl{width:auto;flex:1;min-width:0;flex-wrap:nowrap;gap:4px}
+  .acct-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:0;width:auto;flex:1;min-width:0}
+  .acct-pill{flex:none;white-space:nowrap;padding:2px 7px;font-size:10px}
+  .ctrl>button{flex:none;font-size:10px;padding:3px 8px}
+  #stageBar{padding:2px;margin:3px 0 4px}
+  #stageBar .stage-mini-btn{padding:2px 8px;font-size:11px;gap:6px}
+  #setup{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px;margin-top:4px}
+  .setup-left,.setup-right{padding:6px 8px}
+  .setup-left{position:relative;padding:6px 7px 6px 66px!important;overflow:hidden}
+  .setup-left>.sec-title{margin-bottom:4px}
+  .setup-left>.sec-title h2{font-size:12px;letter-spacing:.5px}
+  .setup-left>.sec-title small{font-size:9px}
+  .setup-left>.tip,.setup-left>.mobile-setup-tip{display:none}
+  #sideSeg{margin-bottom:4px!important}
+  .setup-left .actions{position:absolute;left:5px;top:6px;bottom:6px;width:56px;margin:0;flex-direction:column;justify-content:flex-start;gap:5px}
+  .setup-left .actions button{width:100%;padding:6px 2px!important;font-size:10px!important;line-height:1.25;white-space:normal;text-align:center;flex:none}
+  .setup-left .actions .tip{display:none}
+  .board{padding:4px;gap:4px}
+  .board .cell{aspect-ratio:1/0.78;border-radius:7px}
+  .board .cell .idx{display:none}
+  .board .cell .empty-hint{font-size:9px}
+  .unit-name{font-size:9px;bottom:1px}
+  .badge{font-size:8px;top:3px;right:3px;padding:1px 4px}
+  .lv-chip{font-size:8px;top:20px;left:3px;padding:0 3px}
+  .skin-btn{font-size:8px;top:20px;right:3px;padding:1px 4px}
+  .rover-select{font-size:8px;top:3px;right:3px;padding:1px 10px 1px 4px}
+  .tag-row,.hero-card .role,.board .cell .role{display:none}
+  .bar.hp{top:18px;height:4px}
+  .bar.en{bottom:12px;height:3px}
+  .cell-remove{display:flex;align-items:center;justify-content:center;position:absolute;top:2px;left:2px;z-index:11;width:20px;height:20px;border-radius:50%;border:1px solid rgba(255,110,110,.85);background:rgba(52,10,16,.92);color:#ff9a9a;font-size:13px;line-height:1;padding:0}
+  .cell-swap{display:flex;align-items:center;justify-content:center;position:absolute;bottom:13px;right:2px;z-index:11;width:20px;height:20px;border-radius:5px;border:1px solid rgba(99,230,214,.65);background:rgba(6,30,40,.92);color:#9ff3e8;font-size:10px;line-height:1;padding:0}
+  .selected-bar{padding-top:5px;margin-top:5px;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .selected-bar::-webkit-scrollbar{display:none}
+  .selected-bar>*{flex:none;white-space:nowrap}
+  .slot-pill{flex:none;padding:2px 8px 2px 2px;font-size:10px}
+  .slot-pill img{width:20px;height:23px}
+  .slot-pill b{font-size:14px;padding:0 2px;min-width:16px}
+  .setup-right>.sec-title{margin-bottom:4px}
+  .setup-right>.sec-title h2{font-size:12px}
+  .setup-right>.sec-title small,.setup-right>.tip{display:none}
+  .pool-tools{gap:4px;margin-bottom:4px}
+  .pool-tools input[type=text]{flex:1;min-width:80px;padding:4px 7px;font-size:10px}
+  .pool-tools button{font-size:10px;padding:3px 7px}
+  .pool-tools .tip{font-size:9px}
+  .pool-tools button:not(#ownFilterBtn){display:none}
+  .filters{gap:3px;margin-bottom:3px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters.tags>span:first-child{display:none}
+  .f-btn{flex:none;font-size:9px;padding:2px 6px}
+  .pool{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-height:calc(100dvh - 126px);padding:2px}
+  .power-chip{top:38px;right:3px;font-size:8px;padding:0 3px}
+  #battle{grid-template-columns:minmax(0,1fr) 180px;gap:6px;margin-top:4px}
+  .battle-main{gap:4px}
+  .duel-stage{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:4px}
+  .duel-mid{padding-top:0;gap:5px}
+  .duel-mid:before{top:4px;bottom:4px}
+  .duel-mid .vs{font-size:13px;letter-spacing:0;padding:1px 3px}
+  .duel-mid .conduct span{display:none}
+  .duel-mid .conduct .bar{width:14px}
+  .duel-mid .r{writing-mode:vertical-rl;letter-spacing:1px;font-size:8px;padding:2px 1px}
+  .side-head{font-size:10px;padding:0 2px}
+  .side-head b{letter-spacing:0;font-size:10px}
+  .board.battle-board{padding:4px;gap:4px}
+  .board.battle-board .cell{aspect-ratio:1/0.84}
+  .battle-board .cell .ult{font-size:8px;padding:1px 3px;bottom:1px;right:2px}
+  .battle-side{padding:6px;max-height:none;height:calc(100dvh - 96px);gap:4px}
+  .battle-side h3{font-size:11px}
+  .log{max-height:none;font-size:10px;line-height:1.5}
+  .legend{display:none}
+  .battle-main .actions{margin-top:4px;gap:6px}
+  .battle-main .actions .tip{display:none}
+  .battle-main .actions button{font-size:10px;padding:4px 8px}
+  #result{padding:4px}
+  .res-box{max-height:calc(100dvh - 8px);padding:8px 12px}
+  .res-box h2{font-size:18px;letter-spacing:2px}
+  .res-box p{font-size:10px;line-height:1.5}
+  .res-stats{margin:6px 0 8px;gap:6px}
+  .res-stats div{padding:5px 4px}
+  .res-stats b{font-size:15px}
+  .res-tables{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .res-team th,.res-team td{padding:3px 4px;font-size:10px}
+  .res-btn-row{margin:0 -12px -8px;padding:8px 12px 8px;gap:6px}
+  .res-btn-row button{padding:6px 14px!important;font-size:11px}
+  #tipBox{width:min(420px,58vw);min-height:220px;max-height:calc(100dvh - 20px);overflow-y:auto}
+  .modal-box{max-height:calc(100dvh - 8px)}
+  #acctPanel{padding:4px}
+  .acct-modal{width:100%;max-width:100%;height:calc(100dvh - 8px);padding:6px 10px;overflow:hidden}
+  .acct-modal h3{font-size:13px;margin-bottom:4px}
+  .acct-tabs{margin-bottom:6px}
+  .acct-tabs button{font-size:10px;padding:3px 8px}
+  .acct-body{overflow-y:auto;max-height:calc(100dvh - 90px)}
+}
+/* 手机竖屏：角色详情保持底部浮层，立绘作淡背景不遮文字 */
+@media(max-width:600px) and (orientation:portrait){
+  #tipBox{background:rgba(8,18,30,.96)!important}
+  #tipBox .t-content{width:100%;padding:12px 13px}
+  #tipBox .t-portrait{width:100%;height:100%;opacity:.14;object-position:top center;-webkit-mask-image:linear-gradient(180deg,transparent,#000 35%);mask-image:linear-gradient(180deg,transparent,#000 35%)}
+}
 </style>
 </head>
 <body>
@@ -494,6 +620,8 @@ input[type=text]:focus{border-color:var(--cyan)}
       <button data-side="B" style="flex:1">玩家 2 布阵</button>
     </div>
     <div class="board" id="setupBoard"></div>
+    <div class="mobile-setup-tip">点角色＝下阵 · 长按＝看技能 · ⇄＝换位</div>
+    <div class="selected-bar" id="selectedBar"></div>
     <div class="tip" style="margin-top:10px"><b>贴近中线的一列＝前排</b>（玩家 1 最右列 / 玩家 2 最左列；单体技能只能打敌方前排；卡提希娅/景燃需站前排才有独立免死）；其余为后排。<b>同排左右对位</b>交锋。<b>每位角色开局自动触发独有被动</b>，悬停卡片可看技能与被动。</div>
     <div class="actions">
       <button id="autoBtn">一键推荐阵容</button>
@@ -516,7 +644,6 @@ input[type=text]:focus{border-color:var(--cyan)}
     <div class="filters" id="filters"></div>
     <div class="filters tags" id="tagFilters"></div>
     <div class="pool" id="pool"></div>
-    <div class="selected-bar" id="selectedBar"></div>
   </div>
 </section>
 
@@ -588,14 +715,14 @@ input[type=text]:focus{border-color:var(--cyan)}
   <div class="acct-body" id="acctBody"></div>
 </div></div>
 <div id="result"><div class="panel res-box">
-  <h2 id="resTitle"></h2><p id="resSub"></p>
+  <h2 id="resTitle"></h2><p id="resSub"></p><div id="resPower"></div>
   <div class="res-stats"><div><b id="stRound">0</b><span>回合数</span></div><div><b id="stDmg">0</b><span>我方总伤害</span></div><div><b id="stMvp">-</b><span>本局 MVP</span></div></div>
   <div id="resReward" style="display:none"></div>
   <p style="font-size:11px;margin:0 0 10px">口径：抗伤＝实际掉血＋护盾吸收；回血＝实际治疗量；护盾＝提供护盾量；控制＝成功眩晕（净念抵消不计）；解放＝共鸣解放次数</p>
   <div class="res-tables" id="resTables"></div>
   <div class="res-btn-row">
+    <button id="resBackBtn" class="gold" style="padding:10px 26px" title="返回主界面">返回</button>
     <button id="againBtn" class="primary" style="padding:10px 26px">再战一局</button>
-    <button id="resBackBtn" style="padding:10px 20px">调整阵容</button>
     <button id="resCopyBtn" style="padding:10px 20px">复制战报</button>
   </div>
 </div></div>
@@ -640,6 +767,18 @@ const ACCT_KEY='ww_account_v4';
 /* 等级与命座：全数值（攻击 / 生命 / 防御）等比提升，速度不变以免打乱出手顺序 */
 const MAX_LEVEL=60,MAX_CONST=6,LV_STEP=0.016,CON_STEP=0.08;
 function growth(lv,con){return (1+(Math.max(1,lv)-1)*LV_STEP)*(1+Math.max(0,con)*CON_STEP);}
+/* 战力：攻/生/防按等级与命座实际成长，速度不随等级命座变化 */
+function powerOfStats(atk,hp,def,spd){return Math.round(atk*6+hp*0.45+(def||0)*3+spd*2);}
+function powerOf(h,lv=1,con=0){if(!h)return 0;const g=growth(lv,con);return powerOfStats(h.atk*g,h.hp*g,(h.def||0)*g,h.spd);}
+function heroPower(n){const h=ROSTER.find(x=>x.name===n);return h?powerOf(h,heroLevel(n),heroConst(n)):0;}
+function teamPower(list){return (list||selA).reduce((s,x)=>s+heroPower(ROSTER[x.hero]?.name),0);}
+function stageFoePower(st){return stageLineup(st).reduce((s,x)=>s+powerOf(x.h,st.enemyLv||1,st.enemyCon||0),0);}
+function stageRecPower(st){
+  const names=selA.map(x=>ROSTER[x.hero]?.name).filter(Boolean);
+  const src=names.length===6?names:st.team;
+  return src.reduce((s,n)=>{const h=ROSTER.find(x=>x.name===n);return s+(h?powerOf(h,Math.min(MAX_LEVEL,st.recLv||1),0):0);},0);
+}
+function fmtP(n){return Math.round(n||0).toLocaleString('en-US');}
 function levelCost(lv){return Math.round(10+lv*2);}                       // 从 lv 升到 lv+1，消耗贝币
 const START_COINS=1200,DUPE_COINS=800,LOSS_COINS=15;
 const PULL_COST=160,PITY_SSR=90,PITY_SR=10,SOFT_SSR=70,UP_RATE=0.65;
@@ -1126,14 +1265,15 @@ function renderTip(raw){
   const box=$('#tipBox'),p=PASSIVES[u.name]||{},tags=heroTags(u.name),lv=u.lv||1,con=u.con||0;
   const role=u.role||ROSTER.find(h=>h.name===u.name)?.role||'';
   box.innerHTML=`<button class="t-close" id="tipCloseBtn" aria-label="关闭">×</button>`+
-    `<div class="t-head"><span class="t-name">${u.name}</span>`+
+    `<img class="t-portrait" src="${imgSrc(u.name)}" alt="">`+
+    `<div class="t-content"><div class="t-head"><span class="t-name">${u.name}</span>`+
     `<span class="t-pill" style="color:#9ff3e8">Lv.${lv} · ${con} 命</span>`+
     `<span class="t-pill" style="color:${ATTR_COLOR[u.attr]||'#ddd'}">${u.attr||''}</span>`+
     `<span class="t-pill" style="color:${ROLE_COLOR[role]||'#ddd'}">${role}</span></div>`+
     `<div class="t-tags">${tags.map(t=>`<span class="tag-chip" style="color:${TAG_COLOR[t]}">${t}</span>`).join('')||'<span class="tip">无功能标签</span>'}</div>`+
     `<div class="t-sec"><div class="t-k">开局被动 · ${p.name||'无'}</div><div>${p.desc||'无'}</div></div>`+
     `<div class="t-sec"><div class="t-k">共鸣解放 · <span class="t-skill">${(getSkill(u)||{}).name||'无'}</span></div><div>${skillDesc(u)}</div></div>`+
-    `<div class="t-stat">攻 ${u.atk}　生 ${u.maxHp||u.hp}　速 ${u.spd}　防 ${u.def!==undefined?u.def:(ROSTER.find(h=>h.name===u.name)?.def??0)}　｜成长 ×${growth(lv,con).toFixed(2)}`+(u.shield!==undefined?`　能量 ${Math.floor(u.energy||0)}　护盾 ${u.shield}`:'')+`</div>`;
+    `<div class="t-stat">攻 ${u.atk}　生 ${u.maxHp||u.hp}　速 ${u.spd}　防 ${u.def!==undefined?u.def:(ROSTER.find(h=>h.name===u.name)?.def??0)}　｜成长 ×${growth(lv,con).toFixed(2)}　｜<b style="color:#ffe08a">战力 ${fmtP(powerOf(ROSTER.find(h=>h.name===u.name)||u,lv,con))}</b>`+(u.shield!==undefined?`　能量 ${Math.floor(u.energy||0)}　护盾 ${u.shield}`:'')+`</div></div>`;
   const cb=$('#tipCloseBtn');if(cb)cb.onclick=()=>box.classList.remove('mobile-show');
 }
 function growthBadge(lv,con){return `<span class="lv-chip">Lv.${lv}${con?' · C'+con:''}</span>`;}
@@ -1208,21 +1348,32 @@ function renderSetup(){
   for(let i=0;i<9;i++){
     const item=s.find(x=>x.slot===i);
     const h=item?ROSTER[item.hero]:null;
-    const cell=document.createElement('div');cell.className='cell'+(h?' filled':'');
+    const cell=document.createElement('div');cell.className='cell'+(h?' filled':'')+(swapSlot===i?' swapping':'');
     cell.dataset.slot=i;
-    cell.innerHTML=`<span class="idx">${i+1}</span>`+(h?`${portraitHTML(h)}${h.name==='漂泊者'?roverSelectHTML(h.attr):badgeHTML(h.attr)}${skinBtnHTML(h.name)}${growthBadge(heroLevel(h.name),heroConst(h.name))}<span class="unit-name">${h.name}</span>${roleHTML(h.role,'position:absolute;bottom:20px;left:5px;font-size:9px;background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px;z-index:6')}${tagChipsHTML(h.name,1)}`:'<span class="empty-hint">空位</span>');
+    cell.innerHTML=`<span class="idx">${i+1}</span>`+(h?`${portraitHTML(h)}${h.name==='漂泊者'?roverSelectHTML(h.attr):badgeHTML(h.attr)}${skinBtnHTML(h.name)}${growthBadge(heroLevel(h.name),heroConst(h.name))}<span class="unit-name">${h.name}</span>${roleHTML(h.role,'position:absolute;bottom:20px;left:5px;font-size:9px;background:rgba(0,0,0,.6);padding:1px 4px;border-radius:4px;z-index:6')}${tagChipsHTML(h.name,1)}<button class="cell-remove" title="下阵" aria-label="下阵">×</button><button class="cell-swap" title="换位" aria-label="换位">⇄</button>`:'<span class="empty-hint">空位</span>');
     if(h){bindTip(cell,h);if(h.name==='漂泊者')bindRoverSelect(cell.querySelector('.rover-select'),h);bindSkinBtn(cell,h.name);}
+    const rm=cell.querySelector('.cell-remove'),sw=cell.querySelector('.cell-swap');
+    if(rm){rm.onclick=e=>{e.stopPropagation();removeSlot(s,i);};rm.ontouchstart=e=>e.stopPropagation();}
+    if(sw){sw.onclick=e=>{e.stopPropagation();cellSwapAction(s,i);};sw.ontouchstart=e=>e.stopPropagation();}
     cell.onclick=()=>{
-      if(swapSlot===null){if(item){swapSlot=i;cell.style.borderColor='var(--gold)';}}
-      else{
-        const a=s.find(x=>x.slot===swapSlot);
-        if(a){const bItem=s.find(x=>x.slot===i);if(bItem)bItem.slot=swapSlot;a.slot=i;}
-        swapSlot=null;renderSetup();
+      if(innerWidth<=600){
+        if(swapSlot!==null)cellSwapAction(s,i);
+        else if(item)removeSlot(s,i);
+        return;
       }
+      cellSwapAction(s,i);
     };
     b.appendChild(cell);
   }
   renderSelected();
+}
+function removeSlot(s,slot){const k=s.findIndex(x=>x.slot===slot);if(k>=0)s.splice(k,1);swapSlot=null;renderSetup();renderPool();}
+function cellSwapAction(s,slot){
+  if(swapSlot===null){if(!s.some(x=>x.slot===slot))return;swapSlot=slot;renderSetup();return;}
+  if(swapSlot===slot){swapSlot=null;renderSetup();return;}
+  const a=s.find(x=>x.slot===swapSlot);
+  if(a){const bItem=s.find(x=>x.slot===slot);if(bItem)bItem.slot=swapSlot;a.slot=slot;}
+  swapSlot=null;renderSetup();
 }
 function portraitHTML(h){return `<div class="portrait"><img src="${imgSrc(h.name)}" alt="${h.name}" loading="lazy"></div>`;}
 function renderSelected(){
@@ -1252,8 +1403,9 @@ function renderPool(){
     c.innerHTML=portraitHTML(h)+(h.name==='漂泊者'?roverSelectHTML(h.attr):badgeHTML(h.attr))+skinBtnHTML(h.name)+
       (owned?growthBadge(heroLevel(h.name),heroConst(h.name)):'')+
       `<span class="unit-name">${h.name}</span>${roleHTML(h.role)}${tagChipsHTML(h.name,2)}`+
+      `<span class="power-chip" title="战力（基础属性 × 等级命座成长）">⚔ ${fmtP(owned?heroPower(h.name):powerOf(h))}</span>`+
       (owned?(chosen?'<span class="on-mark"></span>':''):`<span class="rarity r${TIER[h.name]}">${TIER_NAME[TIER[h.name]].split(' ')[0]}</span><span class="lock-badge">🔒</span>`);
-    c.title=owned?`${h.name} · ${h.attr} · ${h.role}｜Lv.${heroLevel(h.name)} · ${heroConst(h.name)} 命｜已解锁\n点击加入/移出阵容`:
+    c.title=owned?`${h.name} · ${h.attr} · ${h.role}｜Lv.${heroLevel(h.name)} · ${heroConst(h.name)} 命｜战力 ${fmtP(heroPower(h.name))}｜已解锁\n点击加入/移出阵容`:
       `${h.name} · ${TIER_NAME[TIER[h.name]]}｜${canExchange(h.name)?`兑换需 ${heroPrice(h.name)} 星声`+(heroStageReq(h.name)?` ＋ 通关第 ${heroStageReq(h.name)} 关`:''):'仅卡池抽取'}\n点击查看/获取`;
     bindTip(c,h);
     if(h.name==='漂泊者')bindRoverSelect(c.querySelector('.rover-select'),h);
@@ -1337,7 +1489,7 @@ function startBattle(){
   $('#log').innerHTML='';
   $('#allyTitle').textContent='我方 · 共鸣者小队';
   $('#enemyTitle').textContent=`第 ${st.id} 关 · ${st.name}`;
-  log(`<span class="sys">第 ${st.id} 关「${st.name}」开始！对手等级 Lv.${st.enemyLv} / ${st.enemyCon} 命，我方推荐 Lv.${st.recLv}。双方各自触发开局独有被动；共鸣满 100 自动解放；12 回合内未击破对手即判负。</span>`);
+  log(`<span class="sys">第 ${st.id} 关「${st.name}」开始！⚔ 我方战力 ${fmtP(teamPower())} vs 对手战力 ${fmtP(stageFoePower(st))}；对手等级 Lv.${st.enemyLv} / ${st.enemyCon} 命，我方推荐 Lv.${st.recLv}。双方各自触发开局独有被动；共鸣满 100 自动解放；12 回合内未击破对手即判负。</span>`);
   applyPassives([...allyUnits,...foeUnits]);
   renderBattle();
   return runRound();
@@ -1672,11 +1824,13 @@ function showResult(title,sub){
   const mvp=allUnits('A').sort((a,b)=>b.dmg-a.dmg)[0];
   $('#resTitle').textContent=title==='胜利'?'对 弈 胜 利':'对 弈 败 北';
   $('#resSub').textContent=sub;
+  $('#resPower').textContent=`⚔ 我方战力 ${fmtP(teamPower())} vs 对手战力 ${fmtP(state.stage?stageFoePower(stageById(state.stage)):0)}`;
   const rw=$('#resReward');rw.style.display='block';rw.textContent=lastRewardMsg;
   $('#stRound').textContent=Math.min(state.round,12);$('#stDmg').textContent=state.totalDmg;$('#stMvp').textContent=mvp?mvp.name:'-';
   $('#resTables').innerHTML=resTeamHTML('A',state.mode==='pvp'?'玩家 1 · 共鸣者小队':'我方 · 共鸣者小队')+
     resTeamHTML('B',state.mode==='pvp'?'玩家 2 · 共鸣者小队':'对手 · 共鸣者小队');
   $('#result').classList.add('show');
+  const box=$('#result .res-box');if(box)box.scrollTop=0;
 }
 function renderBattle(){
   for(const side of ['A','B']){
@@ -1882,6 +2036,7 @@ function renderAcctBar(){
     `<span class="acct-pill">已解锁 <b>${acct.owned.length}/${ROSTER.length}</b></span>`+
     `<span class="acct-pill">通关 <b>${acct.cleared.length}/${STAGES.length}</b></span>`+
     `<span class="acct-pill" title="当前上阵 6 人的平均等级与命座">编队 <b id="teamGrowthPill">${teamAvgGrowth()}</b></span>`+
+    `<span class="acct-pill pwr-pill" title="上阵共鸣者战力总和（基础攻/生/防 × 等级命座成长 ＋ 速度）">⚔ 战力 <b id="teamPowerPill">${fmtP(teamPower())}</b></span>`+
     `<button class="acct-pill event-pill${canSign()?' red-dot':''}" data-act="sign" title="每日签到领星声与贝币">${canSign()?'签到 ✓':'签到'}</button>`+
     `<button class="acct-pill event-pill${canClaimActivity()?' red-dot':''}" data-act="events" title="每日任务 / 每周试炼 / 累计活动">活动${canClaimActivity()?' ✓':''}</button>`+
     `<button class="acct-pill" data-act="stages">关卡</button>`+
@@ -1897,10 +2052,10 @@ function renderAcctBar(){
 }
 function renderStageBar(){
   const st=stageById(acct.stage),unlocked=stageUnlocked(st.id),cleared=acct.cleared.includes(st.id);
-  $('#stageBar').innerHTML=`<button id="stagePickBtn" class="stage-mini-btn" title="点击选择关卡 · 第 ${st.id} 关 ${st.name}（对手 Lv.${st.enemyLv} / ${st.enemyCon} 命，推荐 Lv.${st.recLv}）">
+  $('#stageBar').innerHTML=`<button id="stagePickBtn" class="stage-mini-btn" title="点击选择关卡 · 第 ${st.id} 关 ${st.name}（对手战力 ${fmtP(stageFoePower(st))}，推荐战力 ≈ ${fmtP(stageRecPower(st))}；对手 Lv.${st.enemyLv} / ${st.enemyCon} 命）">
     <span class="st-mini-id">第 ${st.id} 关</span>
     <span class="st-mini-name">${st.name}</span>
-    <span class="st-mini-state">${cleared?'已通关':unlocked?'待挑战':'未解锁'}</span>
+    <span class="st-mini-state">${cleared?'✓':'⚔'} ${fmtP(stageFoePower(st))}</span>
     <span class="st-mini-arrow">▾</span>
   </button>`;
   $('#stagePickBtn').onclick=()=>openAcctPanel('stages');
@@ -1935,7 +2090,7 @@ function renderAcctPanelBody(){
   bindAcctPanelEvents();
 }
 function renderStagesHTML(){
-  let html=`<div class="chapter-box">${CHAPTERS.map(c=>{
+  let html=`<p class="save-note" style="margin-bottom:10px">⚔ 战力＝(攻击×6＋生命×0.45＋防御×3)×等级命座成长＋速度×2；「对手战力」按该关敌方等级与命座计算，「推荐战力」按当前上阵 6 人升到推荐等级估算。战力供养成参考，胜负仍看技能与站位。</p><div class="chapter-box">${CHAPTERS.map(c=>{
     const ok=acct.cleared.includes(c.end),got=chapterClaimed(c.end);
     return `<div class="chapter-card${ok&&!got?' ready':''}">
       <b>${c.name} · 通关宝箱（${c.range}）</b>
@@ -1947,10 +2102,12 @@ function renderStagesHTML(){
     html+=`<div class="stage-chapter-title">${ch.name} · 第 ${prev+1} ~ ${ch.end} 关</div><div class="stage-grid">`;
     for(const st of STAGES.filter(s=>s.id>prev&&s.id<=ch.end)){
       const unlocked=stageUnlocked(st.id),cleared=acct.cleared.includes(st.id),cur=acct.stage===st.id;
+      const fp=stageFoePower(st),rp=stageRecPower(st),tp=teamPower();
       html+=`<div class="stage-card${cur?' on':''}${unlocked?'':' locked'}">
         <div class="s-head"><b>第 ${st.id} 关 · ${st.name}</b><span class="st-tag">${cleared?'已通关':unlocked?'可挑战':'未解锁'}</span></div>
         <div class="s-desc">${st.desc}</div>
-        <div class="st-tag" style="color:#9ff3e8;align-self:flex-start">对手 Lv.${st.enemyLv} / ${st.enemyCon} 命 · 推荐 Lv.${st.recLv}</div>
+        <div class="st-tag" style="color:#9ff3e8;align-self:flex-start">对手 Lv.${st.enemyLv} / ${st.enemyCon} 命 · 推荐 Lv.${st.recLv}<br>
+          <span style="color:${tp>=fp?'#7be3b6':'#ff8b96'}">⚔ 对手战力 ${fmtP(fp)}</span> · 推荐 ≈ ${fmtP(rp)}</div>
         <div class="s-team">${st.team.map(n=>`<img src="${imgSrc(n)}" title="${n}" alt="${n}">`).join('')}</div>
         <div class="s-foot"><span class="st-rew">✦ ${st.first}/${st.repeat}　⟡ 贝币 ${300+st.id*60}/${90+st.id*25}</span>
           <button data-stage="${st.id}" ${unlocked?'':'disabled'}>${unlocked?(cur?'当前关卡':'选择挑战'):`需通关第 ${st.id-1} 关`}</button></div>
@@ -2100,7 +2257,8 @@ function renderGrowHTML(){
   let html=`<p class="save-note" style="margin-bottom:10px">
     <b style="color:#9ff3e8">等级 Lv.1~${MAX_LEVEL}</b>：每级攻击 / 生命 / 防御 +${(LV_STEP*100).toFixed(1)}%（满级 ×${growth(MAX_LEVEL,0).toFixed(2)}）；
     <b style="color:#ffe08a">命座 C0~C${MAX_CONST}</b>：每命攻击 / 生命 / 防御 +${(CON_STEP*100).toFixed(0)}%（满命 ×${growth(1,MAX_CONST).toFixed(2)}），两者乘算，满级满命 ×${growth(MAX_LEVEL,MAX_CONST).toFixed(2)}。速度不变，不破坏出手顺序。<br>
-    当前贝币 <b style="color:#9ff3e8">⟡ ${acct.coins}</b>　｜　升级只花贝币；<b style="color:#ffe08a">命座靠卡池抽到重复角色自动 +1</b>。<br>第 ${st.id} 关对手 Lv.${st.enemyLv} / ${st.enemyCon} 命，推荐上阵 Lv.${st.recLv}。等级与命座随存档码一起保存。</p>
+    当前贝币 <b style="color:#9ff3e8">⟡ ${acct.coins}</b>　｜　升级只花贝币；<b style="color:#ffe08a">命座靠卡池抽到重复角色自动 +1</b>。<br>第 ${st.id} 关对手 Lv.${st.enemyLv} / ${st.enemyCon} 命，推荐上阵 Lv.${st.recLv}。等级与命座随存档码一起保存。<br>
+    <b style="color:#ffe08a">⚔ 战力口径</b>＝(攻击×6 ＋ 生命×0.45 ＋ 防御×3) × 等级命座成长 ＋ 速度×2；基础数值越高、等级命座越高战力越高，当前编队总战力 <b style="color:#ffe08a">${fmtP(teamPower())}</b>，本关对手战力 <b style="color:#ffe08a">${fmtP(stageFoePower(st))}</b>（战力仅供养成参考，实际胜负还取决于技能、站位与属性克制）。</p>
     <div class="grow-tools">
       <button id="growLineupBtn" ${batchCost===0||acct.coins<batchCost?'disabled':''}>一键把上阵 6 人升至 Lv.${target}（⟡ ${batchCost}）</button>
       <button id="growAllBtn" ${allCost===0||acct.coins<allCost?'disabled':''}>一键全员各升 1 级（⟡ ${allCost}）</button>
@@ -2112,7 +2270,7 @@ function renderGrowHTML(){
       <img src="${imgSrc(n)}" alt="${n}">
       <div class="grow-info">
         <div class="grow-name"><span>${n}</span><small>Lv.${lv} · C${con}</small></div>
-        <div class="grow-meta">${TIER_NAME[tier].split(' ')[0]} · ${h.attr} · ${h.role}｜倍率 ×${s.toFixed(2)}<br>攻 ${Math.round(h.atk*s)}　生 ${Math.round(h.hp*s)}　防 ${Math.round((h.def||0)*s)}</div>
+        <div class="grow-meta">${TIER_NAME[tier].split(' ')[0]} · ${h.attr} · ${h.role}｜倍率 ×${s.toFixed(2)}　｜<b style="color:#ffe08a">战力 ${fmtP(heroPower(n))}</b><br>攻 ${Math.round(h.atk*s)}　生 ${Math.round(h.hp*s)}　防 ${Math.round((h.def||0)*s)}</div>
         <div class="grow-btns">
           <button data-lvup="${n}" ${lv>=MAX_LEVEL||acct.coins<lc?'disabled':''}>${lv>=MAX_LEVEL?'满级':`升 Lv.${lv+1} ⟡${lc}`}</button>
           <button data-gacha="${n}" ${con>=MAX_CONST?'disabled':''}>${con>=MAX_CONST?'满命':'抽重复升命'}</button>
@@ -2426,9 +2584,10 @@ $('#helpBtn').onclick=()=>openModal('玩法说明（账号收集版）',
   '3. <b>兑换与卡池</b>：R 常驻与 11 位精锐 SR 可在「角色兑换」用星声直接兑换（R 160、SR 360 需通关第 2 关）；<b>全部 SSR 与 10 位精锐 SR 只能在「共鸣卡池」抽取</b>，不可兑换。单抽 160 星声、十连 1600；90 抽必出 SSR（70 抽起软保底），10 抽必出 SR 以上。<br>'+
   '4. <b>自选定向 UP</b>：在卡池里自选任意 1 位 SSR 作为定向目标，命中 SSR 时 <b>65% 出定向</b>（比同稀有度其他角色高得多），歪一次后<b>下一次 SSR 必出定向</b>；更换定向不清保底进度。<br>'+
   '5. <b>等级与命座</b>：升级只花贝币，Lv.1~60 每级攻击/生命/防御 +1.6%；命座 C0~6 每命三项全数值 +8%（乘算，速度不变），<b>抽到重复角色自动 +1 命</b>，满命重复转贝币。关卡对手有各自的等级/命座，靠升级与拉命座逐关攻坚。<br>'+
+  '　　<b>⚔ 战力</b>＝(攻击×6＋生命×0.45＋防御×3)×等级命座成长＋速度×2：基础数值、等级、命座共同决定，显示在角色卡、详情、养成与编队/关卡对比中；战力仅作养成参考，胜负仍看技能与站位。<br>'+
   '6. <b>存档</b>：进度自动保存在本浏览器；点顶部「保存存档」可一键存入快速存档槽，「存档管理」里有 3 个本地存档槽（保存 / 读取 / 删除）、下载存档文件、从文件读取、存档码导出/导入与重置账号，贝币、等级、命座与卡池保底一并保存，兼容旧版存档码。<br>'+
   '7. <b>签到与活动</b>：顶部「签到」每天领一次星声/贝币（7 日循环，第 7 日 ✦ 400 星声大奖）；「活动」里有每日任务＋全勤宝箱、每周试炼（胜利 / 抽卡 / 升级）以及征途百战、共鸣招募、解放掌控、养成之路、图鉴收藏、关卡征服 6 组长期累计里程碑；通关每章最终关还可领章节宝箱（最多再拿 ✦ 3000 星声＋⟡ 5000 贝币）。<br>'+
-  '8. <b>战斗规则</b>沿用强度测试场：四职业、60 条开局独有被动、63 条专属共鸣解放、防御与破盾/破防穿透、满 100 自动解放、12 回合上限。未解锁角色在图鉴里仍可悬停查看技能与被动，方便提前规划。<b>手机端</b>：长按任意角色卡片即可弹出技能与被动详情，顶部功能栏与面板标签可左右滑动，结算战绩表可左右滑动。',
+  '8. <b>战斗规则</b>沿用强度测试场：四职业、60 条开局独有被动、63 条专属共鸣解放、防御与破盾/破防穿透、满 100 自动解放、12 回合上限。未解锁角色在图鉴里仍可悬停查看技能与被动，方便提前规划。<b>手机端</b>：布阵区点角色即下阵、点 ⇄ 再点另一格换位、长按看技能，已上阵头像条就在九宫格正下方可直接点 × 移除；长按任意角色卡片即可弹出技能与被动详情，顶部功能栏与面板标签可左右滑动，结算战绩表可左右滑动。',
   '想自由测试全部角色强度，点顶部「强度测试场 ↗」打开 index.html，那里不受账号解锁限制。',
   false,'知道了',true);
 function showSetup(){if(state)state.ended=true;$('#result').classList.remove('show');$('#battle').style.display='none';$('#setup').style.display='grid';renderSetup();renderPool();}
