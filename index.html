@@ -177,6 +177,114 @@ input[type=text]:focus{border-color:var(--cyan)}
 .res-team td.dead{opacity:.55}
 .res-btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @media(max-width:960px){#setup,#battle{grid-template-columns:1fr}.battle-side{max-height:none}}
+#tipBox .t-close{display:none;position:absolute;top:8px;right:8px;width:26px;height:26px;padding:0;font-size:16px;line-height:1;border-radius:6px}
+
+/* ---------- 手机 / 窄屏适配 ---------- */
+@media(max-width:600px){
+  .wrap{padding:8px 10px 26px}
+  header{gap:6px;padding:6px 0 8px}
+  .brand{width:100%;gap:8px}
+  .brand h1{font-size:18px;letter-spacing:1px;white-space:nowrap}
+  .brand span{display:none}
+  .ctrl{width:100%;gap:6px;flex-wrap:wrap}
+  .ctrl>button,.ctrl>a.nav-btn{flex:none;font-size:11px;padding:5px 10px}
+  .seg button{font-size:11px;padding:5px 10px}
+  #modeSeg{width:100%}#modeSeg button{flex:1}
+  .setup-left,.setup-right{padding:10px}
+  .sec-title{align-items:flex-start;flex-wrap:wrap;gap:3px;margin-bottom:8px}
+  .sec-title h2{font-size:14px;letter-spacing:.5px}
+  .sec-title small{font-size:10px;line-height:1.4}
+  .tip{font-size:10px;line-height:1.5}
+  .setup-left>.tip,.setup-right>.tip{display:none}
+  .board{gap:6px;padding:7px}
+  .board .cell .idx{font-size:8px;top:2px;left:4px}
+  .board .cell .empty-hint{font-size:10px}
+  .unit-name{font-size:9px;bottom:1px;letter-spacing:0}
+  .badge{font-size:8px;top:3px;right:3px;padding:1px 4px}
+  .rover-select{font-size:8px;top:3px;right:3px;padding:1px 10px 1px 4px;background-position:calc(100% - 6px) 5px,calc(100% - 3px) 5px}
+  .skin-btn{font-size:8px;top:22px;right:3px;padding:1px 4px}
+  .tag-row,.hero-card .role,.board .cell .role{display:none}
+  .mark-chip{display:none}
+  .bar.hp{top:20px;height:4px}
+  .bar.en{bottom:13px;height:3px}
+  .pool-tools{gap:5px;margin-bottom:8px}
+  .pool-tools input[type=text]{flex:1;min-width:90px}
+  #editBtn,#resetAttrBtn,#resetRoleBtn,#copyBtn,#exportBtn{display:none}
+  .pool-tools .tip{font-size:10px}
+  .pool{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-height:340px;padding:3px}
+  .hero-card{border-radius:7px}
+  .selected-bar{padding-top:8px;margin-top:8px}
+  .actions{gap:6px;justify-content:center;margin-top:10px}
+  .actions button{font-size:12px;padding:6px 10px}
+  .duel-stage{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:4px}
+  .duel-mid{padding-top:0;gap:10px}
+  .duel-mid .vs{font-size:12px;letter-spacing:0;padding:2px 3px}
+  .duel-mid .conduct span{display:none}
+  .duel-mid .conduct .bar{width:16px}
+  .duel-mid .r{writing-mode:vertical-rl;letter-spacing:1px;font-size:9px;padding:3px 1px}
+  .side-head{font-size:10px;padding:0 2px}
+  .side-head b{letter-spacing:0;font-size:10px}
+  .board.battle-board{gap:5px;padding:6px}
+  .board.battle-board .cell{aspect-ratio:1/1.12}
+  .battle-board .cell .ult{font-size:8px;padding:1px 4px;bottom:1px;right:2px}
+  .battle-side{padding:10px;gap:7px}
+  .battle-side h3{font-size:12px}
+  .log{max-height:180px;font-size:10px}
+  .legend{display:none}
+  .actions .tip{flex-basis:100%;text-align:center;font-size:10px}
+  #modal{padding:8px}
+  .modal-box{width:100%;min-width:0;max-width:100%;max-height:92vh;padding:12px;overflow:hidden}
+  .modal-box textarea{height:200px}
+  #result{padding:6px}
+  .res-box{width:100%;min-width:0;max-width:100%;max-height:calc(100dvh - 12px);padding:12px 10px}
+  .res-box h2{font-size:21px;letter-spacing:2px}
+  .res-box p{font-size:11px;line-height:1.6}
+  .res-stats{gap:6px;margin:10px 0}
+  .res-stats div{padding:7px 4px}
+  .res-stats b{font-size:16px}
+  .res-stats span{font-size:9px}
+  .res-team{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .res-team table{min-width:440px}
+  .res-team th,.res-team td{padding:4px 4px;font-size:10px}
+  .res-btn-row{gap:6px}
+  .res-btn-row button{padding:8px 12px!important;font-size:12px}
+  .hero-card,.board .cell,.battle-board .cell{-webkit-touch-callout:none;user-select:none}
+  #tipBox{display:none;left:10px!important;right:10px!important;bottom:10px!important;top:auto!important;width:auto!important;max-width:none!important;max-height:55vh;overflow-y:auto;pointer-events:auto;z-index:145;font-size:11px}
+  #tipBox.mobile-show{display:block!important}
+  #tipBox .t-close{display:block}
+  #banner .big{font-size:24px;letter-spacing:3px}
+  #banner .sub{font-size:10px;letter-spacing:2px}
+  .ult-card{width:120px;height:170px;right:12px;bottom:12px}
+}
+/* 手机竖屏：战斗改上下对峙，敌方在上、我方在下；九宫格按列转置，贴中线的前排仍贴中线 */
+@media(max-width:600px) and (orientation:portrait){
+  .duel-stage{grid-template-columns:1fr;gap:6px}
+  .duel-side.enemy{order:1}
+  .duel-mid{order:2;flex-direction:row;justify-content:space-between;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:rgba(7,13,22,.55)}
+  .duel-mid:before{display:none}
+  .duel-mid .vs{font-size:11px;letter-spacing:1px;padding:1px 5px}
+  .duel-mid .conduct{flex-direction:row;gap:4px;font-size:9px}
+  .duel-mid .conduct span:first-child{display:none}
+  .duel-mid .conduct .bar{width:36px}
+  .duel-mid .r{writing-mode:horizontal-tb;font-size:9px;letter-spacing:.3px;padding:1px 3px}
+  .duel-side.ally{order:3}
+  .duel-side.enemy .side-head b{color:var(--red)}
+  .board.battle-board{gap:6px;padding:7px}
+  .board.battle-board .cell{aspect-ratio:1/0.98}
+  .board.battle-board .cell:nth-child(1){order:6}
+  .board.battle-board .cell:nth-child(2){order:3}
+  .board.battle-board .cell:nth-child(3){order:0}
+  .board.battle-board .cell:nth-child(4){order:7}
+  .board.battle-board .cell:nth-child(5){order:4}
+  .board.battle-board .cell:nth-child(6){order:1}
+  .board.battle-board .cell:nth-child(7){order:8}
+  .board.battle-board .cell:nth-child(8){order:5}
+  .board.battle-board .cell:nth-child(9){order:2}
+  .bar.hp{top:20px;height:5px}
+  .unit-name{font-size:10px}
+  .lv-chip,.badge{font-size:9px}
+  .battle-board .cell .ult{font-size:9px;padding:1px 5px;bottom:2px;right:3px}
+}
 </style>
 </head>
 <body>
@@ -234,7 +342,7 @@ input[type=text]:focus{border-color:var(--cyan)}
 <section id="battle">
   <div class="battle-main">
     <div class="duel-stage">
-      <div class="duel-side">
+      <div class="duel-side ally">
         <div class="side-head"><b id="allyTitle">我方 · 共鸣者小队</b><span id="allyAlive"></span></div>
         <div class="board battle-board ally" id="allyBoard"></div>
       </div>
@@ -245,7 +353,7 @@ input[type=text]:focus{border-color:var(--cyan)}
         <div class="r" id="reviveTxt">续命 2 : 2</div>
         <div class="conduct"><span>对手协奏</span><div class="bar"><i id="barB" style="width:0%"></i></div><span id="txtB">0</span></div>
       </div>
-      <div class="duel-side">
+      <div class="duel-side enemy">
         <div class="side-head"><b id="enemyTitle">对手 · 共鸣者小队</b><span id="enemyAlive"></span></div>
         <div class="board battle-board enemy" id="enemyBoard"></div>
       </div>
@@ -568,16 +676,21 @@ function skillDesc(u){
 function renderTip(u){
   const box=$('#tipBox'),p=PASSIVES[u.name]||{},tags=heroTags(u.name);
   const role=u.role||ROSTER.find(h=>h.name===u.name)?.role||'';
-  box.innerHTML=`<div class="t-head"><span class="t-name">${u.name}</span>`+
+  box.innerHTML=`<button class="t-close" id="tipCloseBtn" aria-label="关闭">×</button>`+
+    `<div class="t-head"><span class="t-name">${u.name}</span>`+
     `<span class="t-pill" style="color:${ATTR_COLOR[u.attr]||'#ddd'}">${u.attr||''}</span>`+
     `<span class="t-pill" style="color:${ROLE_COLOR[role]||'#ddd'}">${role}</span></div>`+
     `<div class="t-tags">${tags.map(t=>`<span class="tag-chip" style="color:${TAG_COLOR[t]}">${t}</span>`).join('')||'<span class="tip">无功能标签</span>'}</div>`+
     `<div class="t-sec"><div class="t-k">开局被动 · ${p.name||'无'}</div><div>${p.desc||'无'}</div></div>`+
     `<div class="t-sec"><div class="t-k">共鸣解放 · <span class="t-skill">${(getSkill(u)||{}).name||'无'}</span></div><div>${skillDesc(u)}</div></div>`+
     `<div class="t-stat">攻 ${u.atk}　生 ${u.maxHp||u.hp}　速 ${u.spd}　防 ${u.def!==undefined?u.def:(ROSTER.find(h=>h.name===u.name)?.def??0)}`+(u.shield!==undefined?`　｜能量 ${Math.floor(u.energy||0)}　护盾 ${u.shield}`:'')+`</div>`;
+  const cb=$('#tipCloseBtn');if(cb)cb.onclick=()=>box.classList.remove('mobile-show');
 }
+let mobileTipTs=0;
 function positionTip(e){
-  const box=$('#tipBox');box.style.display='block';
+  const box=$('#tipBox');
+  if(innerWidth<=600){box.style.display='';box.style.left='';box.style.top='';box.classList.add('mobile-show');return;}
+  box.classList.remove('mobile-show');box.style.display='block';
   const w=box.offsetWidth||286,h=box.offsetHeight||220;
   let x=e.clientX+16,y=e.clientY+12;
   if(x+w>innerWidth-10)x=e.clientX-w-16;
@@ -587,8 +700,15 @@ function positionTip(e){
 function bindTip(el,u){
   el.onmouseenter=e=>{renderTip(u);positionTip(e);};
   el.onmousemove=positionTip;
-  el.onmouseleave=()=>{$('#tipBox').style.display='none';};
+  el.onmouseleave=()=>{if(innerWidth>600)$('#tipBox').style.display='none';};
+  let hold=null;
+  el.ontouchstart=()=>{hold=setTimeout(()=>{renderTip(u);positionTip();mobileTipTs=Date.now();},400);};
+  el.ontouchend=el.ontouchcancel=el.ontouchmove=()=>{if(hold){clearTimeout(hold);hold=null;}};
 }
+document.addEventListener('click',e=>{
+  if(innerWidth<=600&&$('#tipBox').classList.contains('mobile-show')&&Date.now()-mobileTipTs>400&&!(e.target.closest&&e.target.closest('#tipBox')))
+    $('#tipBox').classList.remove('mobile-show');
+});
 function badgeHTML(attr){return `<span class="badge" style="color:${ATTR_COLOR[attr]}">${attr}</span>`;}
 function roleHTML(role,extra=''){return `<span class="role" style="color:${ROLE_COLOR[role]||'#cde9ee'};${extra}">${role}</span>`;}
 function tagChipsHTML(name,max=2){return `<div class="tag-row">${heroTags(name).slice(0,max).map(t=>`<span class="tag-chip" style="color:${TAG_COLOR[t]}">${t}</span>`).join('')}</div>`;}
